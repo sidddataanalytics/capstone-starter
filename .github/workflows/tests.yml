@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  working-code:
+    name: working code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # Checks the template documents. Does not depend on the stubs, so it must pass.
+      - run: python -m pytest tests/test_template_files.py -v
+
+  learner-progress:
+    name: learner progress
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Stubs raise NotImplementedError until you write them, so this job
+    # is allowed to fail. Open its log to see how many tests pass so far.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -v

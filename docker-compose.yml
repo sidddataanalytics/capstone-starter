@@ -1,0 +1,11 @@
+# One service that builds the Dockerfile and runs the tests.
+#   docker compose run --rm app                                   # full suite
+#   docker compose run --rm app python -m pytest tests/test_template_files.py
+services:
+  app:
+    build: .
+    # Local settings, if you create a .env file. Optional, so the
+    # service still starts without one.
+    env_file:
+      - path: .env
+        required: false
